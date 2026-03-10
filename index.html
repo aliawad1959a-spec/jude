@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paws & Palms - Luxury Hotel & Dog Services</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo -->
+                <div class="logo">
+                    <div class="logo-circle">🐾</div>
+                    <div class="logo-text">
+                        <h1>Paws & Palms</h1>
+                        <p>Luxury Hotel & Dog Services</p>
+                    </div>
+                </div>
+
+                <!-- Navigation Menu -->
+                <nav class="nav-menu">
+                    <a href="#home" class="nav-link active">Home</a>
+                    <a href="#services" class="nav-link">Services</a>
+                    <a href="#booking" class="nav-link">Book Now</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </nav>
+
+                <!-- Contact Info -->
+                <div class="contact-info">
+                    <a href="tel:+1234567890" class="phone">📞 +1 234 567 890</a>
+                    <a href="mailto:info@pawspalms.com" class="email">✉️</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-background"></div>
+        <div class="container">
+            <div class="hero-content">
+                <!-- Left Content -->
+                <div class="hero-left">
+                    <!-- Badge -->
+                    <div class="badge">Premium Hospitality & Pet Care</div>
+
+                    <!-- Main Heading -->
+                    <h2 class="hero-title">
+                        Luxury Stays
+                        <br>
+                        <span class="text-cyan">for You & Your</span>
+                        <br>
+                        <span class="text-cyan">Paws</span>
+                    </h2>
+
+                    <!-- Description -->
+                    <p class="hero-description">
+                        Experience world-class hospitality where both you and your beloved companion receive five-star treatment.
+                    </p>
+
+                    <!-- Features -->
+                    <div class="features">
+                        <div class="feature-item">
+                            <div class="feature-icon">📅</div>
+                            <h3>24/7 Availability</h3>
+                            <p>Round-the-clock service for you and your pet</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">👥</div>
+                            <h3>Expert Staff</h3>
+                            <p>Certified professionals caring for your pets</p>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">⏱️</div>
+                            <h3>Premium Care</h3>
+                            <p>Luxury amenities for all guests</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Booking Form -->
+                <div class="booking-form">
+                    <!-- Tabs -->
+                    <div class="form-tabs">
+                        <button class="tab-btn active" data-tab="hotel" onclick="switchTab('hotel', event)">🏨 Hotel Booking</button>
+                        <button class="tab-btn" data-tab="pet" onclick="switchTab('pet', event)">🐾 Pet Services</button>
+                    </div>
+
+                    <!-- Hotel Booking Tab -->
+                    <div id="hotel-tab" class="tab-content active">
+                        <div class="form-group">
+                            <label for="checkin">Check-in Date</label>
+                            <div class="input-wrapper">
+                                <input type="date" id="checkin" placeholder="mm/dd/yyyy">
+                                <span class="input-icon">📅</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="checkout">Check-out Date</label>
+                            <div class="input-wrapper">
+                                <input type="date" id="checkout" placeholder="mm/dd/yyyy">
+                                <span class="input-icon">📅</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="guests">Number of Guests</label>
+                            <div class="input-wrapper">
+                                <input type="text" id="guests" value="2" placeholder="2">
+                            </div>
+                        </div>
+
+                        <button class="btn-search" onclick="handleSearch('hotel')">Search Rooms →</button>
+                    </div>
+
+                    <!-- Pet Services Tab -->
+                    <div id="pet-tab" class="tab-content">
+                        <div class="form-group">
+                            <label for="service-type">Service Type</label>
+                            <div class="input-wrapper">
+                                <select id="service-type">
+                                    <option value="walking">Dog Walking</option>
+                                    <option value="grooming">Grooming</option>
+                                    <option value="training">Training</option>
+                                    <option value="daycare">Daycare</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="service-date">Service Date</label>
+                            <div class="input-wrapper">
+                                <input type="date" id="service-date" placeholder="mm/dd/yyyy">
+                                <span class="input-icon">📅</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pet-name">Pet Name</label>
+                            <div class="input-wrapper">
+                                <input type="text" id="pet-name" placeholder="Your dog's name">
+                            </div>
+                        </div>
+
+                        <button class="btn-search" onclick="handleSearch('pet')">Book Service →</button>
+                    </div>
+
+                    <!-- Footer Text -->
+                    <p class="form-footer">
+                        Questions? Call us at <span class="text-cyan">+1 234 567 890</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Showcase Section -->
+    <section class="services-showcase">
+        <div class="container">
+            <div class="section-label">Our Services</div>
+            <h2 class="section-title">Premium Services for You & Your Best Friend</h2>
+            <p class="section-description">Comprehensive care tailored to meet every need of you and your beloved companion</p>
+
+            <div class="showcase-grid">
+                <div class="showcase-card">
+                    <div class="showcase-image" style="background-image: url('https://images.unsplash.com/photo-1633722715463-d30628519d4e?w=400&h=300&fit=crop')">
+                        <span class="popular-badge">Popular</span>
+                    </div>
+                </div>
+
+                <div class="showcase-card">
+                    <div class="showcase-image" style="background-image: url('https://images.unsplash.com/photo-1558788353-f76d92427f16?w=400&h=300&fit=crop')">
+                    </div>
+                </div>
+
+                <div class="showcase-card">
+                    <div class="showcase-image" style="background-image: url('https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=400&h=300&fit=crop')">
+                        <span class="popular-badge">Popular</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="testimonials-grid">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card">
+                    <div class="quote-mark">99</div>
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Paws & Palms exceeded all expectations! The hotel rooms are luxurious, and knowing my dog Bella was receiving the same five-star treatment made our stay perfect. The staff went above and beyond."</p>
+                    <div class="service-type">Hotel & Pet Boarding</div>
+                    <div class="reviewer">
+                        <img src="https://i.pravatar.cc/150?img=1" alt="Sarah Johnson" class="reviewer-avatar">
+                        <div class="reviewer-info">
+                            <h4>Sarah Johnson</h4>
+                            <p>Regular Guest</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card">
+                    <div class="quote-mark">99</div>
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"The grooming service is absolutely outstanding. Max has never looked better, and the groomers are so gentle and professional. The photo updates during his session were a lovely touch!"</p>
+                    <div class="service-type">Dog Grooming</div>
+                    <div class="reviewer">
+                        <img src="https://i.pravatar.cc/150?img=2" alt="Michael Chen" class="reviewer-avatar">
+                        <div class="reviewer-info">
+                            <h4>Michael Chen</h4>
+                            <p>Pet Owner</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card">
+                    <div class="quote-mark">99</div>
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"As someone who travels frequently for work, finding Paws & Palms was a game-changer. I can stay here knowing Luna is in the best hands. The webcam access to the boarding area is brilliant!"</p>
+                    <div class="service-type">Pet Boarding</div>
+                    <div class="reviewer">
+                        <img src="https://i.pravatar.cc/150?img=3" alt="Emily Rodriguez" class="reviewer-avatar">
+                        <div class="reviewer-info">
+                            <h4>Emily Rodriguez</h4>
+                            <p>Business Traveler</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 4 -->
+                <div class="testimonial-card">
+                    <div class="quote-mark">99</div>
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Exceptional service from start to finish. The staff's knowledge about pet care is impressive, and they treat every guest like family. Highly recommended for anyone with a furry friend!"</p>
+                    <div class="service-type">Pet Care Services</div>
+                    <div class="reviewer">
+                        <img src="https://i.pravatar.cc/150?img=4" alt="James Wilson" class="reviewer-avatar">
+                        <div class="reviewer-info">
+                            <h4>James Wilson</h4>
+                            <p>Dog Owner</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 5 -->
+                <div class="testimonial-card">
+                    <div class="quote-mark">99</div>
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Best decision ever! Our golden retriever loves staying here. The facilities are top-notch, and the staff's passion for animal care is evident in everything they do."</p>
+                    <div class="service-type">Hotel & Grooming</div>
+                    <div class="reviewer">
+                        <img src="https://i.pravatar.cc/150?img=5" alt="Lisa Anderson" class="reviewer-avatar">
+                        <div class="reviewer-info">
+                            <h4>Lisa Anderson</h4>
+                            <p>Pet Parent</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 6 -->
+                <div class="testimonial-card">
+                    <div class="quote-mark">99</div>
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Professional, caring, and truly dedicated to the well-being of every pet. Paws & Palms sets the standard for luxury pet hospitality. We wouldn't trust anyone else!"</p>
+                    <div class="service-type">Premium Services</div>
+                    <div class="reviewer">
+                        <img src="https://i.pravatar.cc/150?img=6" alt="David Martinez" class="reviewer-avatar">
+                        <div class="reviewer-info">
+                            <h4>David Martinez</h4>
+                            <p>Loyal Customer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">10k+</div>
+                    <div class="stat-label">Happy Clients</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Expert Staff</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">99%</div>
+                    <div class="stat-label">Satisfaction Rate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Details Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-label">Our Services</div>
+            <h2 class="section-title">Premium Services for You & Your Best Friend</h2>
+            <p class="section-description">Comprehensive care tailored to meet every need of you and your beloved companion</p>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🏨</div>
+                    <h3>Luxury Accommodation</h3>
+                    <p>Spacious rooms with premium amenities for both guests and pets</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🐕</div>
+                    <h3>Pet Grooming</h3>
+                    <p>Professional grooming services by certified pet care specialists</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🍽️</div>
+                    <h3>Fine Dining</h3>
+                    <p>Gourmet meals for guests and specially prepared pet nutrition</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💆</div>
+                    <h3>Spa & Wellness</h3>
+                    <p>Relaxation services for both humans and pets</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎾</div>
+                    <h3>Recreation</h3>
+                    <p>Play areas and activities for your pets</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🏥</div>
+                    <h3>Veterinary Care</h3>
+                    <p>On-site veterinary services available 24/7</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready for a Luxurious Getaway?</h2>
+            <p>Book your stay today and give your beloved pet the five-star experience they deserve.</p>
+            <button class="btn-primary" onclick="scrollToBooking()">Book Now</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>Paws & Palms</h3>
+                    <p>Luxury hospitality for you and your beloved companion.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#booking">Book Now</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>📞 +1 234 567 890</li>
+                        <li>✉️ info@pawspalms.com</li>
+                        <li>📍 Luxury District, City</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#">Facebook</a>
+                        <a href="#">Instagram</a>
+                        <a href="#">Twitter</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Paws & Palms. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Change Theme">
+        <span class="theme-icon">⚙️</span>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
